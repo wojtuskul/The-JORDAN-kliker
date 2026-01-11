@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOSEK Kliker JORDAN EDITION</title>
+    <link rel="shortcut icon" href="icon.jpeg">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+            background: linear-gradient(to right, #301b04, #000000);
+            color: #eee7e7;
+            overflow: hidden;
+        }
+        #counter {
+            font-size: 2.5em;
+            margin: 20px;
+            transition: transform 0.2s ease-in-out;
+            background: rgb(104, 85, 85);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        #click-icon {
+            width: 130px;
+            height: 130px;
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+        }
+        #click-icon:active {
+            transform: scale(1.5) rotate(10deg);
+        }
+        button {
+            font-size: 1.2em;
+            margin: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        #start { background-color: #3d8b40; }
+        #stop { background-color: #8b2f28; }
+        #reset { background-color: #1c5e74; }
+        
+        button:hover {
+            opacity: 0.8;
+        }
+        button:active {
+            transform: scale(0.9);
+        }
+        .firework {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgb(255, 115, 0);
+            border-radius: 50%;
+            animation: explode 1s ease-out;
+        }
+        @keyframes explode {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(10); opacity: 0; }
+        }
+
+        a {
+    text-decoration: none; /* Usuwa domyślne podkreślenie */
+    color: #333; /* Domyślny kolor tekstu */
+    border: 2px solid #ccc; /* Obramowanie */
+    padding: 8px 15px; /* Odstęp wewnątrz ramki */
+    border-radius: 5px; /* Zaokrąglenie rogów (opcjonalnie) */
+    display: inline-block; /* Pozwala na padding i border */
+    transition: background-color 0.3s, color 0.3s; /* Płynne przejścia */
+}
+
+/* Kolor gdy kursor najedzie na link */
+a:hover {
+    background-color: #c77d0e; /* Niebieskie tło na hover */
+    color: #fff; /* Biały tekst na hover */
+    border-color: #be7404; /* Zmiana koloru obramowania na hover */
+}
+
+/* Kolor po kliknięciu (aktywny stan) */
+a:active {
+    background-color: #8d5412;
+    color: #fff;
+    border-color: #b1770a;
+}
+
+/* Styl dla odwiedzonego linku (opcjonalnie) */
+a:visited {
+    color: #6c757d;
+}
+
+/* Przykład linku z customową klasą */
+.custom-button {
+    background-color: #28a745; /* Zielone tło */
+    color: white;
+    border: 2px solid #28a745;
+    border-radius: 10px;
+}
+
+.custom-button:hover {
+    background-color: #218838;
+    border-color: #218838;
+}
+    </style>
+</head>
+<body>
+    <h1>KLIKAJ NOSA ABY ZDOBYWAĆ PUNKTY JORDAN EDITION !!!</h1>
+    <div id="counter">0</div>
+    <br>
+    <img id="click-icon" src="icon.jpeg" alt="Kliknij tutaj">
+    <br>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+    <button id="reset">Reset</button>
+    <br>
+    <a href="https://wojtuskul.github.io/The-NOSEK-kliker">Zobacz orginalnego Nosek kliker</a>
+
+
+    <script>
+        let count = 0;
+        let running = false;
+        let counterDisplay = document.getElementById("counter");
+        let icon = document.getElementById("click-icon");
+
+        function createFirework() {
+            let firework = document.createElement("div");
+            firework.classList.add("firework");
+            firework.style.left = Math.random() * window.innerWidth + "px";
+            firework.style.top = Math.random() * window.innerHeight + "px";
+            document.body.appendChild(firework);
+            setTimeout(() => firework.remove(), 1000);
+        }
+
+        icon.addEventListener("click", function () {
+            if (running) {
+                count++;
+                counterDisplay.textContent = count;
+                counterDisplay.style.transform = "scale(1.5) rotate(-5deg)";
+                setTimeout(() => counterDisplay.style.transform = "scale(1)", 200);
+                if (count % 100 === 0) {
+                    for (let i = 0; i < 10; i++) {
+                        setTimeout(createFirework, i * 100);
+                    }
+                }
+            }
+        });
+
+        document.getElementById("start").addEventListener("click", function () {
+            running = true;
+        });
+
+        document.getElementById("stop").addEventListener("click", function () {
+            running = false;
+        });
+
+        document.getElementById("reset").addEventListener("click", function () {
+            count = 0;
+            counterDisplay.textContent = count;
+        });
+    </script>
+</body>
+</html>
